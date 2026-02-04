@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>سدرة و طارق ٢٠٢٦</title>
+    
+    <!-- Preconnect for performance -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    
+    <!-- Arabic Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lateef:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c5a059">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- SEO Arabic -->
+    <meta name="description" content="ندعوكم لحضور حفل زفاف سدرة و طارق - ١٧ يوليو ٢٠٢٦ في باريس">
+    <meta property="og:title" content="زفاف سدرة و طارق">
+    <meta property="og:description" content="احتفال الزفاف - ١٧ يوليو ٢٠٢٦">
+    
+    <link rel="stylesheet" href="style-arabic.css">
+</head>
+<body>
+
+    <!-- Splash Screen Ultra Premium -->
+    <div id="splash" class="splash">
+        <div class="splash-stars"></div>
+        <div class="splash-content">
+            <div class="bismillah-splash">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div class="splash-ornament top"></div>
+            <div class="splash-names">
+                <span class="name-animate">سدرة</span>
+                <span class="heart-beat">❤</span>
+                <span class="name-animate delay">طارق</span>
+            </div>
+            <div class="splash-ornament bottom"></div>
+            <div class="splash-date">١٧ • يوليو • ٢٠٢٦</div>
+            <div class="loader-elegant">
+                <div class="loader-bar"></div>
+                <div class="loader-glow"></div>
+            </div>
+            <div class="splash-subtitle">يسعدنا دعوتكم</div>
+        </div>
+        <div class="splash-particles"></div>
+    </div>
+
+    <!-- Background Premium -->
+    <div class="background-layers">
+        <canvas id="particles-canvas"></canvas>
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="light-rays"></div>
+    </div>
+
+    <!-- Audio Control -->
+    <button class="audio-btn" id="audioBtn" aria-label="تشغيل الموسيقى">
+        <svg class="audio-icon" viewBox="0 0 24 24">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+        </svg>
+        <div class="audio-waves">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </button>
+
+    <!-- Menu Burger -->
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Navigation Overlay -->
+    <nav class="nav-overlay" id="navOverlay">
+        <div class="nav-bg"></div>
+        <button class="nav-close" id="navClose">✕</button>
+        <ul class="nav-list">
+            <li class="nav-item" style="--delay: 0.1s">
+                <a href="#invitation" class="nav-link">
+                    <span class="nav-icon">💌</span>
+                    <span class="nav-text">الدعوة</span>
+                </a>
+            </li>
+            <li class="nav-item" style="--delay: 0.2s">
+                <a href="#timeline" class="nav-link">
+                    <span class="nav-icon">⏰</span>
+                    <span class="nav-text">البرنامج</span>
+                </a>
+            </li>
+            <li class="nav-item" style="--delay: 0.3s">
+                <a href="#location" class="nav-link">
+                    <span class="nav-icon">📍</span>
+                    <span class="nav-text">المكان</span>
+                </a>
+            </li>
+            <li class="nav-item" style="--delay: 0.4s">
+                <a href="#rsvp" class="nav-link">
+                    <span class="nav-icon">✉️</span>
+                    <span class="nav-text">تأكيد الحضور</span>
+                </a>
+            </li>
+        </ul>
+        <div class="nav-ornament"></div>
+    </nav>
+
+    <!-- Countdown Widget -->
+    <div class="countdown-float" id="countdown">
+        <div class="countdown-item">
+            <div class="countdown-number" id="days">000</div>
+            <div class="countdown-label">يوم</div>
+        </div>
+        <div class="countdown-divider">:</div>
+        <div class="countdown-item">
+            <div class="countdown-number" id="hours">00</div>
+            <div class="countdown-label">ساعة</div>
+        </div>
+        <div class="countdown-divider">:</div>
+        <div class="countdown-item">
+            <div class="countdown-number" id="minutes">00</div>
+            <div class="countdown-label">دقيقة</div>
+        </div>
+    </div>
+
+    <!-- Main Envelope -->
+    <div class="envelope-container" id="envelope">
+        <div class="envelope-shine"></div>
+        <div class="envelope-shadow"></div>
+        
+        <!-- Wax Seal -->
+        <div class="wax-seal">
+            <div class="seal-glow"></div>
+            <div class="seal-ring">
+                <div class="seal-pattern"></div>
+                <div class="seal-text">س ط</div>
+            </div>
+            <div class="seal-crack"></div>
+        </div>
+
+        <!-- Envelope Flap -->
+        <div class="envelope-flap">
+            <div class="flap-inner"></div>
+            <div class="flap-shine"></div>
+        </div>
+
+        <!-- Invitation Card -->
+        <div class="invitation-card">
+            <div class="card-border"></div>
+            <div class="card-pattern"></div>
+            
+            <div class="card-content">
+                <!-- Bismillah -->
+                <div class="bismillah">
+                    <div class="bismillah-ornament top"></div>
+                    <div class="bismillah-text">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+                    <div class="bismillah-ornament bottom"></div>
+                </div>
+
+                <!-- Introduction -->
+                <div class="intro-section">
+                    <div class="intro-ornament"></div>
+                    <p class="intro-text">يسعدنا دعوتكم لحضور زفاف</p>
+                </div>
+
+                <!-- Names -->
+                <div class="names-section">
+                    <h1 class="bride-name">
+                        <span class="name-letter" style="--i: 0">س</span>
+                        <span class="name-letter" style="--i: 1">د</span>
+                        <span class="name-letter" style="--i: 2">ر</span>
+                        <span class="name-letter" style="--i: 3">ة</span>
+                    </h1>
+                    <div class="names-divider">
+                        <div class="divider-ornament"></div>
+                        <span class="ampersand">و</span>
+                        <div class="divider-ornament"></div>
+                    </div>
+                    <h1 class="groom-name">
+                        <span class="name-letter" style="--i: 0">ط</span>
+                        <span class="name-letter" style="--i: 1">ا</span>
+                        <span class="name-letter" style="--i: 2">ر</span>
+                        <span class="name-letter" style="--i: 3">ق</span>
+                    </h1>
+                </div>
+
+                <!-- Date -->
+                <div class="date-section">
+                    <div class="date-ornament top"></div>
+                    <div class="date-main">
+                        <div class="date-number">١٧</div>
+                        <div class="date-month">يوليو</div>
+                        <div class="date-year">٢٠٢٦</div>
+                    </div>
+                    <div class="date-day">الجمعة</div>
+                    <div class="date-ornament bottom"></div>
+                </div>
+
+                <!-- Location -->
+                <div class="location-section">
+                    <svg class="location-icon" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <p class="location-text">باريس، فرنسا</p>
+                </div>
+
+                <!-- Message -->
+                <div class="message-section">
+                    <div class="message-ornament"></div>
+                    <p class="message-text">نتشرف بحضوركم في هذا اليوم المميز لمشاركتنا فرحتنا</p>
+                </div>
+
+                <!-- Actions -->
+                <div class="actions-section">
+                    <button class="btn-primary" onclick="openRSVP()">
+                        <span class="btn-text">تأكيد الحضور</span>
+                        <span class="btn-icon">✓</span>
+                        <div class="btn-shine"></div>
+                    </button>
+                    
+                    <button class="btn-secondary" onclick="addToCalendar()">
+                        <span class="btn-icon">📅</span>
+                        <span class="btn-text">إضافة للتقويم</span>
+                    </button>
+
+                    <button class="btn-secondary" onclick="shareInvitation()">
+                        <span class="btn-icon">🔗</span>
+                        <span class="btn-text">مشاركة</span>
+                    </button>
+                </div>
+
+                <!-- Timeline Section -->
+                <section class="section-timeline" id="timeline">
+                    <h2 class="section-title">
+                        <span class="title-ornament right"></span>
+                        برنامج اليوم
+                        <span class="title-ornament left"></span>
+                    </h2>
+                    
+                    <div class="timeline-container">
+                        <div class="timeline-line"></div>
+                        
+                        <div class="timeline-event" style="--delay: 0.1s">
+                            <div class="event-dot"></div>
+                            <div class="event-time">١٥:٠٠</div>
+                            <div class="event-content">
+                                <h3 class="event-title">حفل الزفاف</h3>
+                                <p class="event-desc">إقامة عقد القران</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-event" style="--delay: 0.2s">
+                            <div class="event-dot"></div>
+                            <div class="event-time">١٦:٣٠</div>
+                            <div class="event-content">
+                                <h3 class="event-title">استقبال</h3>
+                                <p class="event-desc">كوكتيل وتصوير</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-event" style="--delay: 0.3s">
+                            <div class="event-dot"></div>
+                            <div class="event-time">١٩:٠٠</div>
+                            <div class="event-content">
+                                <h3 class="event-title">العشاء</h3>
+                                <p class="event-desc">وليمة العرس</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-event" style="--delay: 0.4s">
+                            <div class="event-dot"></div>
+                            <div class="event-time">٢٢:٠٠</div>
+                            <div class="event-content">
+                                <h3 class="event-title">الحفلة</h3>
+                                <p class="event-desc">الرقص والاحتفال</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Location Details -->
+                <section class="section-location" id="location">
+                    <h2 class="section-title">
+                        <span class="title-ornament right"></span>
+                        موقع الحفل
+                        <span class="title-ornament left"></span>
+                    </h2>
+
+                    <div class="location-card">
+                        <div class="location-icon-large">📍</div>
+                        <h3 class="location-venue">قصر فرساي</h3>
+                        <p class="location-address">ساحة الأسلحة، ٧٨٠٠٠ فرساي، فرنسا</p>
+                        
+                        <a href="https://maps.google.com/?q=Château+de+Versailles" target="_blank" class="btn-map">
+                            <span class="btn-icon">🗺️</span>
+                            <span class="btn-text">عرض الخريطة</span>
+                        </a>
+
+                        <div class="location-info">
+                            <div class="info-item">
+                                <span class="info-icon">🚗</span>
+                                <span class="info-text">موقف سيارات متاح</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">🚇</span>
+                                <span class="info-text">مترو RER C</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">🏨</span>
+                                <span class="info-text">فنادق قريبة</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- RSVP Modal -->
+    <div class="modal-overlay" id="rsvpModal">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeRSVP()">✕</button>
+            
+            <div class="modal-header">
+                <div class="modal-ornament"></div>
+                <h2 class="modal-title">تأكيد الحضور</h2>
+                <p class="modal-subtitle">يسعدنا تواجدكم معنا</p>
+            </div>
+
+            <form class="rsvp-form" id="rsvpForm" onsubmit="submitRSVP(event)">
+                <div class="form-group">
+                    <label class="form-label">الاسم الكامل *</label>
+                    <input type="text" class="form-input" name="name" required placeholder="أدخل اسمك">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني *</label>
+                    <input type="email" class="form-input" name="email" required placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف</label>
+                    <input type="tel" class="form-input" name="phone" placeholder="+33 6 12 34 56 78" dir="ltr">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">عدد المدعوين *</label>
+                    <div class="counter-group">
+                        <button type="button" class="counter-btn" onclick="changeCount(-1)">−</button>
+                        <span class="counter-value" id="guestCount">١</span>
+                        <button type="button" class="counter-btn" onclick="changeCount(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">الحضور *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="yes" checked>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">سأحضر بإذن الله ✨</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="no">
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">أعتذر عن الحضور 💔</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">قيود غذائية</label>
+                    <textarea class="form-textarea" name="dietary" rows="2" placeholder="حساسية، نباتي، حلال..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">رسالة للعروسين</label>
+                    <textarea class="form-textarea" name="message" rows="3" placeholder="كلمة جميلة..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span class="btn-text">إرسال التأكيد</span>
+                    <span class="btn-icon">📨</span>
+                    <div class="btn-shine"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <script src="script-arabic.js"></script>
+</body>
+</html>
